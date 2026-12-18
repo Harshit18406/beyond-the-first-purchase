@@ -1,0 +1,13 @@
+Eligible = COUNTROWS(retention)
+
+Repeaters = SUM(retention[retained_90d])
+
+Repeat 90d = DIVIDE([Repeaters], [Eligible])
+
+Repeat 60d = DIVIDE(SUM(retention[retained_60d]), [Eligible])
+
+Repeat 30d = DIVIDE(SUM(retention[retained_30d]), [Eligible])
+
+Late share = DIVIDE(SUM(retention[late]), [Eligible])
+
+Mean initial goods = AVERAGE(retention[goods])
