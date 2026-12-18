@@ -8,7 +8,7 @@ The distinction between speed and punctuality matters. An order that arrives in 
 
 ![Repeat purchase rates by delivery duration with 95 percent Wilson intervals](reports/delivery_speed.svg)
 
-[Explore the dashboard](dashboard/Retention.html) · [Review the model](notebooks/06_adjusted_analysis.ipynb) · [Check the SQL](sql/)
+[Power BI preview](dashboard/powerbi/Olist_preview.pdf) · [Editable Power BI project](dashboard/powerbi/) · [Offline dashboard](dashboard/Retention.html) · [Review the model](notebooks/06_adjusted_analysis.ipynb) · [Check the SQL](sql/)
 
 Download the HTML file and open it locally to filter by category and delivery quarter. The dashboard shows observed rates. The table below shows how the comparison changes after adjustment.
 
@@ -62,4 +62,4 @@ Of 93,358 buyers with a delivered order, eight lacked usable timing. The August 
 2. Follow the [data setup](data/README.md). The original CSVs and customer-level outputs stay local.
 3. Run `python run_analysis.py` or open JupyterLab and run notebooks 01–08 in order, each in a fresh kernel. Saved notebooks omit output cells to keep individual records out of version control.
 4. Compare the [aggregate results](reports/retention/) with the published tables. Notebook 07 checks every buyer’s repeat and delivery flags, 20 monthly cohorts and total order value. The SQL targets MySQL 8 and was tested in SQLite with a compatible time function. Native MySQL execution remains unverified.
-5. Notebook 08 rebuilds the offline dashboard. For Power BI, import the generated `dashboard/retention.csv` as `retention` and add the [DAX measures](dashboard/measures.dax) separately. The repository includes the HTML dashboard and Power BI inputs. The DAX has not been tested in Power BI.
+5. Notebook 08 rebuilds the HTML dashboard. The [four-page Power BI project](dashboard/powerbi/README.md) includes an embedded aggregate snapshot. Run `python dashboard/powerbi/refresh_snapshot.py` to regenerate it. Report schemas and data totals were checked. Power BI Desktop execution remains unverified.

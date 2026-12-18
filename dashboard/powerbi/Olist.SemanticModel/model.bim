@@ -1,0 +1,407 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Cohort",
+        "columns": [
+          {
+            "name": "Quarter",
+            "dataType": "string",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Wait",
+            "dataType": "string",
+            "sourceColumn": "Wait",
+            "summarizeBy": "none",
+            "sortByColumn": "WaitOrder"
+          },
+          {
+            "name": "WaitOrder",
+            "dataType": "int64",
+            "sourceColumn": "WaitOrder",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Promise",
+            "dataType": "string",
+            "sourceColumn": "Promise",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Route",
+            "dataType": "string",
+            "sourceColumn": "Route",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Buyers",
+            "dataType": "int64",
+            "sourceColumn": "Buyers",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "LateCount",
+            "dataType": "int64",
+            "sourceColumn": "LateCount",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "R30",
+            "dataType": "int64",
+            "sourceColumn": "R30",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "R60",
+            "dataType": "int64",
+            "sourceColumn": "R60",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "R90",
+            "dataType": "int64",
+            "sourceColumn": "R90",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Eligible buyers",
+            "expression": "SUM('Cohort'[Buyers])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Returning buyers",
+            "expression": "SUM('Cohort'[R90])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Late share",
+            "expression": "DIVIDE(SUM('Cohort'[LateCount]), [Eligible buyers])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Late buyers",
+            "expression": "SUM('Cohort'[LateCount])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "By promise rate",
+            "expression": "CALCULATE([Repeat rate], 'Cohort'[Promise] = \"By promise\")",
+            "formatString": "0.000%"
+          },
+          {
+            "name": "Late repeat rate",
+            "expression": "CALCULATE([Repeat rate], 'Cohort'[Promise] = \"Late\")",
+            "formatString": "0.000%"
+          },
+          {
+            "name": "Gap in pp",
+            "expression": "IF(ISBLANK([By promise rate]) || ISBLANK([Late repeat rate]), BLANK(), 100 * ([By promise rate] - [Late repeat rate]))",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Repeat rate",
+            "expression": "DIVIDE([Returning buyers], [Eligible buyers])",
+            "formatString": "0.000%"
+          },
+          {
+            "name": "Day 30",
+            "expression": "DIVIDE(SUM('Cohort'[R30]), [Eligible buyers])",
+            "formatString": "0.000%"
+          },
+          {
+            "name": "Day 60",
+            "expression": "DIVIDE(SUM('Cohort'[R60]), [Eligible buyers])",
+            "formatString": "0.000%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Cohort",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = Json.Document(Binary.Decompress(Binary.FromText(\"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\", BinaryEncoding.Base64), Compression.GZip)),",
+                "    Rows = Table.FromRows(Data, {\"Quarter\", \"Category\", \"Wait\", \"WaitOrder\", \"Promise\", \"Route\", \"Buyers\", \"LateCount\", \"R30\", \"R60\", \"R90\"}),",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"Quarter\", type text}, {\"Category\", type text}, {\"Wait\", type text}, {\"WaitOrder\", Int64.Type}, {\"Promise\", type text}, {\"Route\", type text}, {\"Buyers\", Int64.Type}, {\"LateCount\", Int64.Type}, {\"R30\", Int64.Type}, {\"R60\", Int64.Type}, {\"R90\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Reviews",
+        "columns": [
+          {
+            "name": "Rating",
+            "dataType": "string",
+            "sourceColumn": "Rating",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Eligible",
+            "dataType": "int64",
+            "sourceColumn": "Eligible",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Repeats",
+            "dataType": "int64",
+            "sourceColumn": "Repeats",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Day 7 buyers",
+            "expression": "SUM('Reviews'[Eligible])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Day 8 to 90",
+            "expression": "DIVIDE(SUM('Reviews'[Repeats]), [Day 7 buyers])",
+            "formatString": "0.000%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Reviews",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = Json.Document(Binary.Decompress(Binary.FromText(\"H4sIAAAAAAACA4uOVnLJLC5OLMksTstMTVHSMbU0tdQxNYjViVbySy0tKUrMAYoZmxnrmFiAxfIVXHMy0zOTclIVglLLMlPLlXQsTCxMdEzB0sFIBhlYGAJ1WVrGxgIA94gZgGUAAAA=\", BinaryEncoding.Base64), Compression.GZip)),",
+                "    Rows = Table.FromRows(Data, {\"Rating\", \"Eligible\", \"Repeats\"}),",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"Rating\", type text}, {\"Eligible\", Int64.Type}, {\"Repeats\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Baskets",
+        "columns": [
+          {
+            "name": "Basket",
+            "dataType": "string",
+            "sourceColumn": "Basket",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "People",
+            "dataType": "int64",
+            "sourceColumn": "People",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "First returns",
+            "expression": "SUM('Baskets'[People])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Return share",
+            "expression": "DIVIDE([First returns], CALCULATE([First returns], ALL('Baskets')))",
+            "formatString": "0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Baskets",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = Json.Document(Binary.Decompress(Binary.FromText(\"H4sIAAAAAAACA4uOVvIvyUgtUsjPy6lU0jG2MInViVYKTsxNRRXxzaxITVHSsQSxPfOS83MLclJLUpV0zGNjAWItc+RDAAAA\", BinaryEncoding.Base64), Compression.GZip)),",
+                "    Rows = Table.FromRows(Data, {\"Basket\", \"People\"}),",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"Basket\", type text}, {\"People\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sales",
+        "columns": [
+          {
+            "name": "Stage",
+            "dataType": "string",
+            "sourceColumn": "Stage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Orders",
+            "dataType": "int64",
+            "sourceColumn": "Orders",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Goods",
+            "dataType": "double",
+            "sourceColumn": "Goods",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Order count",
+            "expression": "SUM('Sales'[Orders])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Goods value",
+            "expression": "SUM('Sales'[Goods])",
+            "formatString": "\"R$ \"#,0.00"
+          },
+          {
+            "name": "Average order",
+            "expression": "DIVIDE([Goods value], [Order count])",
+            "formatString": "\"R$ \"#,0.00"
+          },
+          {
+            "name": "Repeat GMV share",
+            "expression": "DIVIDE(CALCULATE([Goods value], 'Sales'[Stage] = \"Return\"), CALCULATE([Goods value], ALL('Sales')))",
+            "formatString": "0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = Json.Document(Binary.Decompress(Binary.FromText(\"H4sIAAAAAAACAz3NwQoCIRDG8VcRz4M4NopeO/QAQSfxIDaBsKwwuwW9fRZs3/nH/8tZn/kxhNUQVXd156W/WN4aoidAtBTQIKVjVCDrS5dtV6O1uvWxakjo6QToAgYfk0F7YPvjV96fMhkmQnCELpIJ+E/6r7mtbeEq83Z2aDZiKR/Xo9GqnAAAAA==\", BinaryEncoding.Base64), Compression.GZip)),",
+                "    Rows = Table.FromRows(Data, {\"Stage\", \"Orders\", \"Goods\"}),",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"Stage\", type text}, {\"Orders\", Int64.Type}, {\"Goods\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Pilot",
+        "columns": [
+          {
+            "name": "Points",
+            "dataType": "double",
+            "sourceColumn": "Points",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Increment",
+            "dataType": "double",
+            "sourceColumn": "Increment",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Merchandise",
+            "dataType": "double",
+            "sourceColumn": "Merchandise",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Budget",
+            "dataType": "double",
+            "sourceColumn": "Budget",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Assignments",
+            "dataType": "int64",
+            "sourceColumn": "Assignments",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Lift",
+            "dataType": "string",
+            "sourceColumn": "Lift",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Extra buyers",
+            "expression": "MAX('Pilot'[Increment])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Extra GMV",
+            "expression": "MAX('Pilot'[Merchandise])",
+            "formatString": "\"R$ \"#,0.00"
+          },
+          {
+            "name": "Break even",
+            "expression": "MAX('Pilot'[Budget])",
+            "formatString": "\"R$ \"#,0.00"
+          },
+          {
+            "name": "Test size",
+            "expression": "MAX('Pilot'[Assignments])",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Pilot",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = Json.Document(Binary.Decompress(Binary.FromText(\"H4sIAAAAAAACA0WOyw0CAQhEWzF7lRD+DLUYe9j+T7JrohwfwxteL2FJ8mRHUpQqd6gMytM8qWbB0oqetI1o7LTQ8bwOH+d5vGkdSi3cTWPmHDCdtpZoUodzLrXJkWwlL1TZLVD5CWzNyhmkiCieCp/IkAkl62qWxTkK3RxNAt8f7K8Isu0SXA3jPIbGCBRQyvTY1bjCywxGlt24FfFVvD8onZrDDAEAAA==\", BinaryEncoding.Base64), Compression.GZip)),",
+                "    Rows = Table.FromRows(Data, {\"Points\", \"Increment\", \"Merchandise\", \"Budget\", \"Assignments\", \"Lift\"}),",
+                "    Typed = Table.TransformColumnTypes(Rows, {{\"Points\", type number}, {\"Increment\", type number}, {\"Merchandise\", type number}, {\"Budget\", type number}, {\"Assignments\", Int64.Type}, {\"Lift\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
